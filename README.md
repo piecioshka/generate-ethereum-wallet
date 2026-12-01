@@ -16,10 +16,12 @@ A simple Node.js tool to generate Ethereum blockchain wallets with address, priv
 
 - 🔐 Generate secure Ethereum wallets
 - 🔑 Provides wallet address, private key, and 24-word mnemonic phrase
-- 📦 Built with ethers.js library
+- 📦 Built on the audited [@scure](https://paulmillr.com/noble/) and [@noble](https://paulmillr.com/noble/) libraries _(no network code)_
 - 💻 CLI support with multiple output formats
 
 ## 📥 Installation
+
+Requires Node.js 20.19 or newer.
 
 ```bash
 npm install -g generate-ethereum-wallet
@@ -55,16 +57,25 @@ eth-wallet --version
 ### 📚 Programmatic Usage
 
 ```javascript
-import { generateWallet, displayWallet } from "generate-ethereum-wallet";
+import {
+  generateWallet,
+  walletFromMnemonic,
+  displayWallet,
+} from "generate-ethereum-wallet";
 
 const wallet = generateWallet();
 console.log(wallet.address);
 console.log(wallet.privateKey);
 console.log(wallet.mnemonic);
 
+// Restore the same wallet from its mnemonic phrase
+walletFromMnemonic(wallet.mnemonic);
+
 // Or display formatted output
 displayWallet(wallet);
 ```
+
+The package is ESM, but `require("generate-ethereum-wallet")` also works on Node.js 20.19+ (`require(esm)`).
 
 The tool will output:
 
@@ -105,11 +116,12 @@ phrase secure. Never share them with anyone!
 
 ## 🔧 How It Works
 
-The tool uses the ethers.js library to:
+1. 🎲 Generate 256-bit cryptographically secure entropy (`crypto.getRandomValues()`)
+2. 📝 Create a BIP-39 24-word mnemonic phrase from the entropy ([@scure/bip39](https://github.com/paulmillr/scure-bip39))
+3. 🔐 Derive the private key at path `m/44'/60'/0'/0/0` ([@scure/bip32](https://github.com/paulmillr/scure-bip32)), the default path of ethers, MetaMask and most Ethereum wallets
+4. 📍 Compute the address from the secp256k1 public key with keccak256 and the EIP-55 checksum ([@noble/curves](https://github.com/paulmillr/noble-curves), [@noble/hashes](https://github.com/paulmillr/noble-hashes))
 
-1. 🎲 Generate 256-bit cryptographically secure entropy
-2. 📝 Create a BIP-39 24-word mnemonic phrase from the entropy
-3. 🔐 Derive the wallet (address and private key) from the mnemonic phrase
+The results are tested against ethers.js on known and random mnemonics.
 
 ## 🤝 Contributing
 

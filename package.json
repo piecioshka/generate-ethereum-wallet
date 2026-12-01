@@ -14,30 +14,29 @@
   "exports": {
     ".": {
       "types": "./types/index.d.ts",
-      "import": "./index.js"
+      "import": "./index.js",
+      "default": "./index.js"
     }
   },
   "scripts": {
     "start": "node bin/cli.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node bin/cli.js --json > /dev/null && node bin/cli.js --version && node bin/cli.js --help > /dev/null",
+    "test": "node --test test/cli.test.js test/package.test.js test/wallet.test.js",
     "lint": "eslint .",
     "prepare": "husky"
-  },
-  "dependencies": {
-    "ethers": "^6.13.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "eslint": "^9.39.5",
+    "ethers": "^6.17.0",
     "globals": "^17.9.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.3.0",
     "prettier": "^3.9.6"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.19.0"
   },
   "files": [
     "index.js",
@@ -82,5 +81,11 @@
   "bin": {
     "generate-ethereum-wallet": "bin/cli.js",
     "eth-wallet": "bin/cli.js"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "@scure/bip32": "^2.4.0",
+    "@scure/bip39": "^2.4.0"
   }
 }

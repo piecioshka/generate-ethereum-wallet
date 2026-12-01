@@ -4,7 +4,7 @@ How to work on the code. For what the tool does and how to use it, see the [READ
 
 ## Getting started
 
-Prerequisites: Node.js from `.nvmrc` (`lts/krypton`, Node 24). The package itself declares `node >= 18` in `engines`, and CI tests on Node 20, 22 and 24.
+Prerequisites: Node.js from `.nvmrc` (`lts/krypton`, Node 24). The package itself declares `node >= 20.19` in `engines`, and CI tests on Node 20, 22 and 24.
 
 ```bash
 git clone https://github.com/piecioshka/generate-ethereum-wallet
@@ -17,26 +17,27 @@ npm install
 
 ## Scripts
 
-| Command                | What it does                                                     |
-| ---------------------- | ---------------------------------------------------------------- |
-| `npm start`            | runs the CLI (`node bin/cli.js`)                                 |
-| `npm test`             | smoke test: runs the CLI with `--json`, `--version` and `--help` |
-| `npm run lint`         | ESLint                                                           |
-| `npm run format`       | Prettier, writes changes                                         |
-| `npm run format:check` | Prettier, check only                                             |
+| Command                | What it does                       |
+| ---------------------- | ---------------------------------- |
+| `npm start`            | runs the CLI (`node bin/cli.js`)   |
+| `npm test`             | unit and CLI tests (`node --test`) |
+| `npm run lint`         | ESLint                             |
+| `npm run format`       | Prettier, writes changes           |
+| `npm run format:check` | Prettier, check only               |
 
 The pre-commit hook runs `lint-staged`: Prettier and `eslint --fix` on staged `*.js`/`*.mjs` files, Prettier on `*.json`, `*.md`, `*.yml` and `*.ts`.
 
 ## Project structure
 
-| Path               | Contents                                                |
-| ------------------ | ------------------------------------------------------- |
-| `index.js`         | library entry: `generateWallet()` and `displayWallet()` |
-| `bin/cli.js`       | CLI behind `generate-ethereum-wallet` and `eth-wallet`  |
-| `types/index.d.ts` | TypeScript declarations                                 |
-| `eslint.config.js` | ESLint flat config                                      |
+| Path               | Contents                                                                        |
+| ------------------ | ------------------------------------------------------------------------------- |
+| `index.js`         | library entry: `generateWallet()`, `walletFromMnemonic()` and `displayWallet()` |
+| `bin/cli.js`       | CLI behind `generate-ethereum-wallet` and `eth-wallet`                          |
+| `types/index.d.ts` | TypeScript declarations                                                         |
+| `test/`            | `node:test` suites                                                              |
+| `eslint.config.js` | ESLint flat config                                                              |
 
-The only runtime dependency is [ethers](https://docs.ethers.org/). The package is published to npm; `files` in `package.json` limits it to `index.js`, `bin/`, `types/`, `LICENSE` and `README.md`.
+Runtime dependencies are the audited [@scure/bip39](https://github.com/paulmillr/scure-bip39), [@scure/bip32](https://github.com/paulmillr/scure-bip32), [@noble/curves](https://github.com/paulmillr/noble-curves) and [@noble/hashes](https://github.com/paulmillr/noble-hashes). [ethers](https://docs.ethers.org/) is a dev dependency only, used in tests as the reference implementation (it pulls in `ws`, which is why it is not a runtime dependency). The package is published to npm; `files` in `package.json` limits it to `index.js`, `bin/`, `types/`, `LICENSE` and `README.md`.
 
 ## CI
 

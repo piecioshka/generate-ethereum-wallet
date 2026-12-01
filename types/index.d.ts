@@ -6,4 +6,6 @@ export interface WalletInfo {
 
 export function generateWallet(): WalletInfo;
 
+export function walletFromMnemonic(mnemonic: string): WalletInfo;
+
 export function displayWallet(walletInfo: WalletInfo): void;
